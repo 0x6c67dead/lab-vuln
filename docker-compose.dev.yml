@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      target: development
+
+    container_name: pentest-lab-app-dev
+
+    ports:
+      - "3000":"3000"
+
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+    environment:
+      NODE_ENV: development
+
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:17-alpine
+
+    container_name: pentest-lab-db-dev
+
+    ports:
+      - "5432":"5432"
+
+    environment:
+      POSTGRES_DB: pentestlab
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
